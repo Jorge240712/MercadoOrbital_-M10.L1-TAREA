@@ -1,17 +1,23 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 
-function FichaProducto({ id, producto, onAgregar, onCerrar }) {
+// ===== INICIO · L2, Tarea, Ticket 2 =====
+// Ficha técnica de un producto. Pide sus datos a /api/fichas/<id>.json cuando aparece
+// o cuando cambia el id. Tiene sus propios estados de cargando y error (Ticket 3).
+function FichaProducto({ id, onCerrar, producto, onAgregar }) {
     const [ficha, setFicha] = useState(null);
-    const [error, setError] = useState("");
+    // ===== INICIO · L2, Tarea, Ticket 3 =====
     const [cargando, setCargando] = useState(true);
+    const [error, setError] = useState("");
+    // ===== FIN · L2, Tarea, Ticket 3 =====
 
     async function cargarFicha() {
-        setFicha(null);
-        setError("");
+        // ===== INICIO · L2, Tarea, Ticket 3 =====
         setCargando(true);
+        setError("");
 
         try {
             const response = await fetch(`/api/fichas/${id}.json`);
+
             if (!response.ok) {
                 throw new Error(`El servidor respondió ${response.status}`);
             }
@@ -23,6 +29,7 @@ function FichaProducto({ id, producto, onAgregar, onCerrar }) {
         } finally {
             setCargando(false);
         }
+        // ===== FIN · L2, Tarea, Ticket 3 =====
     }
 
     useEffect(() => {
@@ -31,25 +38,31 @@ function FichaProducto({ id, producto, onAgregar, onCerrar }) {
 
     return (
         <div className="fondo-panel" onClick={onCerrar}>
-            <section className="panel ficha" onClick={(e) => e.stopPropagation()}>
+            <article className="panel ficha" onClick={(e) => e.stopPropagation()}>
                 <div className="ficha-cabeza">
-                    <h2>{ficha ? ficha.nombre : "Ficha del producto"}</h2>
+                    <h2>Ficha técnica</h2>
                     <button className="boton-cerrar" onClick={onCerrar}>Cerrar</button>
                 </div>
-                {cargando ? (
-                    <p className="ficha-estado">Cargando ficha...</p>
-                ) : error ? (
-                    <p className="ficha-estado">No se pudo cargar la ficha: {error}</p>
-                ) : (
+
+                {/* ===== INICIO · L2, Tarea, Ticket 3 ===== */}
+                {cargando && <p className="ficha-estado">Cargando ficha...</p>}
+                {!cargando && error !== "" && <p className="ficha-estado">{error}</p>}
+                {/* ===== FIN · L2, Tarea, Ticket 3 ===== */}
+
+                {!cargando && error === "" && ficha !== null && (
                     <>
+                        <h3>{ficha.nombre}</h3>
+
                         <div className="ficha-dato">
                             <strong>Fabricante</strong>
-                            <p>{ficha.fabricante}</p>
+                            <span>{ficha.fabricante}</span>
                         </div>
+
                         <div className="ficha-dato">
                             <strong>Descripción</strong>
-                            <p>{ficha.descripcion}</p>
+                            <span>{ficha.descripcion}</span>
                         </div>
+
                         <div className="ficha-dato">
                             <strong>Compatibilidad</strong>
                             <ul>
@@ -58,23 +71,28 @@ function FichaProducto({ id, producto, onAgregar, onCerrar }) {
                                 ))}
                             </ul>
                         </div>
+
                         <div className="ficha-dato">
                             <strong>Stock</strong>
-                            <p>{ficha.stock}</p>
+                            <span>{ficha.stock} unidades</span>
                         </div>
+
+                        {/* ===== INICIO · L2, Tarea, Extra ===== */}
                         {ficha.stock === 0 && <span className="agotado">Agotado</span>}
                         <button
                             className="boton-agregar"
-                            onClick={() => onAgregar(producto)}
                             disabled={ficha.stock === 0}
+                            onClick={() => onAgregar(producto)}
                         >
                             Agregar al carrito
                         </button>
+                        {/* ===== FIN · L2, Tarea, Extra ===== */}
                     </>
                 )}
-            </section>
+            </article>
         </div>
     );
 }
+// ===== FIN · L2, Tarea, Ticket 2 =====
 
 export default FichaProducto;

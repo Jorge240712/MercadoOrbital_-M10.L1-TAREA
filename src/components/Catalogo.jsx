@@ -6,23 +6,22 @@ import TarjetaProducto from "./TarjetaProducto.jsx";
 // Pinta uno de los cuatro estados del catálogo: cargando, error, vacío o éxito.
 // Los tres return tempranos van en este orden. Si uno gana, la función termina ahí
 // y el map de abajo no corre.
+// L2, Tarea, Ticket 1: recibe onVerFicha y se la pasa a cada tarjeta
 function Catalogo({ productos, cargando, error, onReintentar, onAgregar, onVerFicha }) {
-    // TODO Ticket 2 · Cargando
-    // Si cargando es true, devuelve <Cargando /> y nada más.
-    // Una línea: if (...) return ...;
+    // ===== INICIO · L2, Ticket 2 =====
     if (cargando) return <Cargando />;
+    // ===== FIN · L2, Ticket 2 =====
 
-    // TODO Ticket 3 · Error
-    // Si error no es "", devuelve <ErrorCatalogo mensaje={error} onReintentar={onReintentar} />.
-    // Va DESPUÉS de cargando: mientras carga no hay error que mostrar.
+    // ===== INICIO · L2, Ticket 3 =====
     if (error !== "") return <ErrorCatalogo mensaje={error} onReintentar={onReintentar} />;
+    // ===== FIN · L2, Ticket 3 =====
 
-    // TODO Ticket 4 · Vacío
-    // Si productos.length es 0, devuelve <CatalogoVacio />.
-    // Va DESPUÉS del error: cuando hay error, productos también está en [] y ganaría el mensaje equivocado.
+    // ===== INICIO · L2, Ticket 4 =====
+    // Va después del error: con error, productos también está en [] y ganaría el mensaje equivocado
     if (productos.length === 0) return <CatalogoVacio />;
+    // ===== FIN · L2, Ticket 4 =====
 
-    // Éxito: ya viene listo. Es el mismo map que tenían en App.jsx la semana pasada.
+    // Éxito: el mismo map que tenían en App.jsx la semana pasada
     return (
         <main className="catalogo">
             {productos.map((producto) => (

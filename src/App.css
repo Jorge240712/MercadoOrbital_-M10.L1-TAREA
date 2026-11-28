@@ -85,8 +85,8 @@ body {
 }
 
 .bienvenida img {
-    width: 150px;
-    height: 150px;
+    width: 110px;
+    height: 110px;
     border-radius: 12px;
     border: 2px solid #1f4d6b;
 }
@@ -464,4 +464,292 @@ body {
     color: #5b6b78;
     background: transparent;
     cursor: not-allowed;
+}
+
+/* Mercado Orbital 3.0: menú, páginas y 404 (ya listos para usar) */
+.navegacion {
+    display: flex;
+    gap: 8px;
+}
+
+.navegacion a {
+    padding: 8px 14px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: #8fb3c9;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.navegacion a:hover {
+    color: #e6f6ff;
+}
+
+/* NavLink le pone la clase active al enlace de la página actual */
+.navegacion a.active {
+    border-color: #1f4d6b;
+    background: #133a57;
+    color: #61dafb;
+}
+
+.titulo-pagina {
+    margin: 20px 0 14px;
+    color: #61dafb;
+}
+
+.enlace-catalogo {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 16px;
+    border: 1px solid #61dafb;
+    border-radius: 10px;
+    color: #61dafb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.enlace-catalogo:hover {
+    background: #61dafb;
+    color: #06121f;
+}
+
+.no-encontrada {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 40px 24px;
+    text-align: center;
+    border: 1px solid #ff6b6b;
+    border-radius: 14px;
+    background: #0c1a2b;
+}
+
+.no-encontrada h2 {
+    color: #ff6b6b;
+}
+
+.no-encontrada p {
+    color: #8fb3c9;
+}
+
+.no-encontrada a {
+    margin-top: 6px;
+    padding: 8px 18px;
+    border-radius: 10px;
+    background: #61dafb;
+    color: #06121f;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Página del taller */
+.taller-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin: 20px 0;
+    padding: 16px 24px;
+    border-radius: 14px;
+    background: linear-gradient(90deg, #0f2a44, #0b1828);
+}
+
+.taller-cabecera img {
+    flex-shrink: 0;
+}
+
+.taller-cabecera h2 {
+    margin-bottom: 8px;
+    color: #61dafb;
+}
+
+.taller-intro {
+    max-width: 640px;
+    color: #8fb3c9;
+    line-height: 1.5;
+}
+
+.servicios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.servicios img {
+    display: block;
+    margin-bottom: 10px;
+    object-fit: contain;
+}
+
+.servicios article {
+    padding: 16px;
+    border: 1px solid #1f4d6b;
+    border-radius: 14px;
+    background: #0c1a2b;
+}
+
+.servicios h3 {
+    margin-bottom: 6px;
+    color: #9fe6ff;
+}
+
+.servicios p {
+    color: #8fb3c9;
+    line-height: 1.45;
+}
+
+/* Extra: enlace "Seguir comprando" dentro del panel del carrito */
+.seguir-comprando {
+    padding: 10px;
+    border: 1px solid #61dafb;
+    border-radius: 10px;
+    color: #61dafb;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+.seguir-comprando:hover {
+    background: #61dafb;
+    color: #06121f;
+}
+
+/* Tarea: zona del hangar, con menú lateral en vez del encabezado de la tienda */
+.hangar {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.menu-hangar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-self: start;
+    padding: 16px;
+    border: 1px solid #1f4d6b;
+    border-radius: 14px;
+    background: #0c1a2b;
+}
+
+.menu-hangar h2 {
+    margin-bottom: 6px;
+    color: #61dafb;
+    font-size: 1.1rem;
+}
+
+.menu-hangar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.menu-hangar a {
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: #8fb3c9;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.menu-hangar a:hover {
+    color: #e6f6ff;
+}
+
+.menu-hangar a.active {
+    border-color: #1f4d6b;
+    background: #133a57;
+    color: #61dafb;
+}
+
+.menu-hangar .volver-tienda {
+    margin-bottom: 8px;
+    border-color: #8fb3c9;
+    color: #e6f6ff;
+    text-align: center;
+}
+
+.contenido-hangar {
+    padding: 20px;
+    border: 1px solid #1f4d6b;
+    border-radius: 14px;
+    background: #0c1a2b;
+}
+
+.contenido-hangar h2 {
+    margin-bottom: 10px;
+    color: #61dafb;
+}
+
+.contenido-hangar p {
+    color: #8fb3c9;
+    line-height: 1.5;
+}
+
+.lista-reparaciones {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.reparacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #091422;
+}
+
+.reparacion div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.reparacion strong {
+    color: #e6f6ff;
+}
+
+.reparacion span {
+    color: #8fb3c9;
+}
+
+.reparacion .reparacion-estado {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #133a57;
+    color: #9fe6ff;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.banner-hangar {
+    display: block;
+    width: 100%;
+    height: 170px;
+    margin-bottom: 14px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.reparacion-nave {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+}
+
+.kuma-perdido {
+    display: block;
+    width: 170px;
+    margin: 14px 0;
 }
