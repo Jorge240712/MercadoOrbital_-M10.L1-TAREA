@@ -1,22 +1,25 @@
-// Ya viene listo. Pinta un producto y avisa al padre cuando lo agregan.
-// ===== INICIO · L2, Tarea, Ticket 1 =====
-// Recibe también onVerFicha y avisa con el id del producto
-function TarjetaProducto({ producto, onAgregar, onVerFicha }) {
+// TODO 2.1 · Importa Link de "react-router".
+import { Link } from "react-router";
+// Pinta un producto y avisa al padre cuando lo agregan.
+// Ya no recibe onVerFicha: la ficha ahora es una página con su propia dirección.
+function TarjetaProducto({ producto, onAgregar }) {
     return (
         <article className="tarjeta">
             <img src={producto.imagen} alt={producto.nombre} className="tarjeta-imagen" />
             <span className="etiqueta">{producto.categoria}</span>
             <h3>{producto.nombre}</h3>
             <p className="precio">{producto.precio} cr</p>
-            <button className="boton-ficha" onClick={() => onVerFicha(producto.id)}>
+
+            {/* TODO 2.2 · Este botón todavía no lleva a ningún lado. Cámbialo por un Link con la misma clase y el mismo texto. */}
+            <Link to={`/producto/${producto.id}`} className="boton-ficha">
                 Ver ficha
-            </button>
+            </Link>
+
             <button className="boton-agregar" onClick={() => onAgregar(producto)}>
                 Agregar al carrito
             </button>
         </article>
     );
 }
-// ===== FIN · L2, Tarea, Ticket 1 =====
 
 export default TarjetaProducto;

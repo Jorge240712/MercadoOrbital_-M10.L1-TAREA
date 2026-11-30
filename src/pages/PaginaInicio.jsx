@@ -4,7 +4,7 @@ import Catalogo from "../components/Catalogo.jsx";
 
 // Ya viene lista. Es la portada de la tienda: bienvenida de Nova, oferta relámpago y los primeros cuatro repuestos.
 // Recibe las mismas props que Catalogo y se las pasa. El catálogo completo está en /catalogo.
-function PaginaInicio({ productos, cargando, error, onReintentar, onAgregar, onVerFicha }) {
+function PaginaInicio({ productos, cargando, error, onReintentar, onAgregar }) {
     return (
         <>
             <section className="bienvenida">
@@ -27,7 +27,6 @@ function PaginaInicio({ productos, cargando, error, onReintentar, onAgregar, onV
                     error={error}
                     onReintentar={onReintentar}
                     onAgregar={onAgregar}
-                    onVerFicha={onVerFicha}
                 />
 
                 <Link to="/catalogo" className="enlace-catalogo">Ver catálogo completo</Link>

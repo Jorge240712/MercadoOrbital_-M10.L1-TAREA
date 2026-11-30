@@ -5,13 +5,13 @@ import PaginaCatalogo from "./pages/PaginaCatalogo.jsx";
 import PaginaHangar from "./pages/PaginaHangar.jsx";
 import PaginaHangarNoEncontrada from "./pages/PaginaHangarNoEncontrada.jsx";
 import PaginaReparaciones from "./pages/PaginaReparaciones.jsx";
+import PaginaProducto from "./pages/PaginaProducto.jsx";
 import PaginaTaller from "./pages/PaginaTaller.jsx";
 import LayoutTienda from "./components/LayoutTienda.jsx";
 import LayoutHangar from "./components/LayoutHangar.jsx";
 import PaginaNoEncontrada from "./pages/PaginaNoEncontrada.jsx";
 import PanelCarrito from "./components/PanelCarrito.jsx";
 import Aviso from "./components/Aviso.jsx";
-import FichaProducto from "./components/FichaProducto.jsx";
 
 // El catálogo lo publica el servidor de la estación en esta URL.
 // Para probar error y vacío, cámbiala por "/api/productos-roto.json" o "/api/productos-vacio.json".
@@ -34,7 +34,6 @@ function App() {
     // ===== FIN · L2, Extra =====
 
     // ===== INICIO · L2, Tarea, Ticket 1 =====
-    const [fichaId, setFichaId] = useState(null);
     // ===== FIN · L2, Tarea, Ticket 1 =====
 
     // ===== INICIO · L2, Ticket 1 =====
@@ -157,7 +156,6 @@ function App() {
                                 error={error}
                                 onReintentar={cargarCatalogo}
                                 onAgregar={agregarAlCarrito}
-                                onVerFicha={setFichaId}
                             />
                         }
                     />
@@ -170,13 +168,13 @@ function App() {
                                 error={error}
                                 onReintentar={cargarCatalogo}
                                 onAgregar={agregarAlCarrito}
-                                onVerFicha={setFichaId}
                                 url={url}
                                 onCambiarUrl={setUrl}
                             />
                         }
                     />
                     <Route path="taller" element={<PaginaTaller />} />
+                    <Route path="producto/:id" element={<PaginaProducto productos={productos} onAgregar={agregarAlCarrito} />} />
                     <Route path="*" element={<PaginaNoEncontrada />} />
                 </Route>
                 <Route path="hangar" element={<LayoutHangar />}>
@@ -198,14 +196,6 @@ function App() {
             )}
 
             {/* ===== INICIO · L2, Tarea, Ticket 1 ===== */}
-            {fichaId !== null && (
-                <FichaProducto
-                    id={fichaId}
-                    onCerrar={() => setFichaId(null)}
-                    onAgregar={agregarAlCarrito}
-                    producto={productos.find((p) => p.id === fichaId)}
-                />
-            )}
             {/* ===== FIN · L2, Tarea, Ticket 1 ===== */}
         </>
 

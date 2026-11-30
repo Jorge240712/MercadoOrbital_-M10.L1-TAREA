@@ -6,8 +6,8 @@ import TarjetaProducto from "./TarjetaProducto.jsx";
 // Pinta uno de los cuatro estados del catálogo: cargando, error, vacío o éxito.
 // Los tres return tempranos van en este orden. Si uno gana, la función termina ahí
 // y el map de abajo no corre.
-// L2, Tarea, Ticket 1: recibe onVerFicha y se la pasa a cada tarjeta
-function Catalogo({ productos, cargando, error, onReintentar, onAgregar, onVerFicha }) {
+// Ya no recibe onVerFicha: la ficha ahora es una página con su propia dirección
+function Catalogo({ productos, cargando, error, onReintentar, onAgregar }) {
     // ===== INICIO · L2, Ticket 2 =====
     if (cargando) return <Cargando />;
     // ===== FIN · L2, Ticket 2 =====
@@ -29,7 +29,6 @@ function Catalogo({ productos, cargando, error, onReintentar, onAgregar, onVerFi
                     key={producto.id}
                     producto={producto}
                     onAgregar={onAgregar}
-                    onVerFicha={onVerFicha}
                 />
             ))}
         </main>
